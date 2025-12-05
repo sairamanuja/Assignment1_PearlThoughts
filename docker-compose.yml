@@ -1,0 +1,26 @@
+services:
+  strapi:
+    build:
+      context: .
+      
+    ports:
+      - '1337:1337'
+    environment:
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: OHVlPIaL+rjoPlAYBKPsbA==,BCY7wTL9X6DeAzkMUh1m+Q==,T+12wp9uvTkcLVcUAkpY6w==,VB7j4EEVVmutyc+UwjHC4A==
+      API_TOKEN_SALT: 1gFG5dUJtfipGOQaVf65jA==
+      ADMIN_JWT_SECRET: loG6V62RTsOTuGLioemtHw==
+      TRANSFER_TOKEN_SALT: c4UML4TE733e7ApvWFiyTw==
+      JWT_SECRET: loG6V62RTsOTuGLioemtHw==
+      ENCRYPTION_KEY: YQToCNDnkNhkL5p2buxZNA==
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./public/uploads:/app/public/uploads
+      - strapi-data:/app/.tmp
+
+volumes:
+  strapi-data:
